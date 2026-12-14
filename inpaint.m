@@ -62,11 +62,13 @@ for step = 1:numel(order)
     [gy,gx] = distance_gradient(distance,y,x);
     directional = abs(offsetsY*gy + offsetsX*gx)./rr;
     directional = max(directional, 1e-6);
-    level = 1 ./ (1 + abs(distance(ids)-distance(y,x)));
+    neighborDistance = distance(ids);
+    level = 1 ./ (1 + abs(neighborDistance(:)-distance(y,x)));
     weights = directional .* level ./ rr.^2;
     weights = weights / sum(weights);
     for channel = 1:c
-        working(y,x,channel) = sum(weights .* working(ids + (channel-1)*h*w));
+        values = working(ids + (channel-1)*h*w);
+        working(y,x,channel) = sum(weights(:) .* values(:));
     end
     known(y,x) = true;
 end
@@ -85,4 +87,5 @@ gy = (d(hi,x)-d(lo,x))/max(1,hi-lo);
 lo = max(1,x-1); hi = min(w,x+1);
 gx = (d(y,hi)-d(y,lo))/max(1,hi-lo);
 end
+
 
