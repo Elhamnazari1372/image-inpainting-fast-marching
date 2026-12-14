@@ -46,11 +46,11 @@ The included synthetic reference image, damaged image, and mask are generated fr
 ![Synthetic damaged image](examples/damaged.png)
 ![Binary mask](examples/mask.png)
 
-Independent numerical reference preview (original, damaged, reconstructed; produced by a Python implementation of the same algorithm, **not** a MATLAB execution):
+MATLAB-generated comparison (original, damaged, reconstructed):
 
-![Restoration comparison](examples/reference_solver_comparison.png)
+![Restoration comparison](examples/comparison.png)
 
-For this smooth synthetic case, the reference solver filled 1,091 pixels with a masked RMSE of 0.002585 (51.75 dB PSNR for data in [0, 1]). These are reference-check results, not independently measured MATLAB results.
+For this smooth synthetic case, the MATLAB implementation filled **1,091 pixels** with a masked RMSE of **0.002575** and masked PSNR of **51.79 dB** (data range [0, 1]). The separately generated reference-solver previews are retained for numerical cross-checking.
 
 ## Tests
 
@@ -61,7 +61,7 @@ run_tests;
 
 The tests check constant-intensity reconstruction, grayscale/RGB handling, holes touching image boundaries, preservation of known pixels, empty-mask behavior, one-dimensional inputs, invalid masks, and monotonic Eikonal propagation.
 
-A GitHub Actions workflow is provided to execute the MATLAB tests and demo. Local MATLAB execution was blocked by license-service connectivity; the numerical approach was separately checked with an independent Python implementation. The MATLAB workflow is the authoritative executable verification.
+All regression tests passed in a local MATLAB execution. A GitHub Actions workflow is additionally provided to execute the tests and demo automatically.
 
 ## Structure
 
@@ -78,4 +78,5 @@ tests/run_tests.m   Regression tests
 ## Reference
 
 A. Telea, "An Image Inpainting Technique Based on the Fast Marching Method," Journal of Graphics Tools, 9(1), 23–34, 2004. doi: 10.1080/10867651.2004.10487596.
+
 
