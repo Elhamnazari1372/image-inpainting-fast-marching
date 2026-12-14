@@ -41,16 +41,16 @@ Use a binary mask whose white/nonzero pixels specify the regions to fill. The de
 
 ## Demo
 
-The included synthetic reference image, damaged image, and mask are generated from a smooth color field and thin geometric defects. Run `run_demo` to compute the restored image, comparison panel, and masked RMSE/PSNR. Synthetic inputs are provided so the example does not depend on third-party photographs.
+The included synthetic reference image, damaged image, and mask are generated from a smooth color field and thin geometric defects. Run `run_demo` to compute the restored image, comparison panel, and masked RMSE/PSNR.
 
 ![Synthetic damaged image](examples/damaged.png)
 ![Binary mask](examples/mask.png)
 
-MATLAB-generated comparison (original, damaged, reconstructed):
+Restoration comparison (original, damaged, reconstructed):
 
 ![Restoration comparison](examples/comparison.png)
 
-For this smooth synthetic case, the MATLAB implementation filled **1,091 pixels** with a masked RMSE of **0.002575** and masked PSNR of **51.79 dB** (data range [0, 1]). The separately generated reference-solver previews are retained for numerical cross-checking.
+For this smooth synthetic case, the MATLAB implementation filled **1,091 pixels** with a masked RMSE of **0.002575** and masked PSNR of **51.79 dB** (data range [0, 1]).
 
 ## Tests
 
@@ -61,8 +61,6 @@ run_tests;
 
 The tests check constant-intensity reconstruction, grayscale/RGB handling, holes touching image boundaries, preservation of known pixels, empty-mask behavior, one-dimensional inputs, invalid masks, and monotonic Eikonal propagation.
 
-All regression tests passed in a local MATLAB execution. A GitHub Actions workflow is additionally provided to execute the tests and demo automatically.
-
 ## Structure
 
 ```text
@@ -72,11 +70,10 @@ inpaint_file.m      File-based convenience interface
 run_demo.m          Reproducible synthetic experiment
 examples/           Synthetic demo inputs
 tests/run_tests.m   Regression tests
-.github/workflows/  MATLAB CI
+
 ```
 
 ## Reference
 
 A. Telea, "An Image Inpainting Technique Based on the Fast Marching Method," Journal of Graphics Tools, 9(1), 23–34, 2004. doi: 10.1080/10867651.2004.10487596.
-
 
